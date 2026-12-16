@@ -26,6 +26,25 @@
     color 0.3s ease;
 }
 
+.bassIcon {
+  display: block;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.closeMenu {
+  display: block;
+  margin-left: auto;
+  color: #2c2c2c;
+  background: transparent;
+}
+
+.closeMenu:hover {
+  color: white;
+  background: var(--theme-hover-end);
+}
+
 .nav :global(.active) {
   background: radial-gradient(
     circle at center,
@@ -59,6 +78,20 @@
   display: flex;
   justify-content: space-between;
 }
+
+.menuOverlay {
+  top: 84px;
+  bottom: 0;
+  height: auto;
+  z-index: 99;
+}
+
+@media (max-width: 768px) {
+  .menuOverlay {
+    top: 140px;
+  }
+}
+
 .nav ul {
   list-style: none;
   padding: 0;

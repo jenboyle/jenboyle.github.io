@@ -93,10 +93,7 @@ function Tips() {
 
       <GroovyArticle customStyles={styles.overridegeneralarticle}>
         <p>Practice Plan - Intermediate</p>
-        <div>
-          Let's return to learning big time and learn more theory and good
-          techniques
-        </div>
+        <div>Learn more theory and good techniques.</div>
         <div>Transcribing Tip: Use a tuner to check your transcriptions</div>
         <div>
           Octaves Tip: Some songs good for octave practice: Leonard Cohen -
