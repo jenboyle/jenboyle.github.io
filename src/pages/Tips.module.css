@@ -59,7 +59,7 @@
 }
 
 .hovers {
-  background-color: lavenderblush;
+  background-color: var(--theme-surface);
 }
 
 .eloctop {

@@ -12,7 +12,7 @@
 }
 
 .nav li {
-  background-color: rgb(218, 60, 220);
+  background-color: var(--theme-sidebar);
   color: rgb(39, 35, 35);
   display: block;
   padding: 0 10px;
@@ -22,12 +22,12 @@
 }
 
 .nav li:hover {
-  background-color: rgb(93, 47, 93);
+  background-color: var(--theme-sidebar-hover);
   color: white;
 }
 
 .nav li.active {
-  background-color: rgb(138 112 158);
+  background-color: var(--theme-sidebar-active);
   color: white;
 }
 
@@ -42,7 +42,7 @@
 
 .nav ul li {
   display: block;
-  background-color: rgb(198, 190, 205);
+  background-color: var(--theme-sidebar-item);
 }
 
 .nav {

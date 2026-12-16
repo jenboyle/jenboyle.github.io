@@ -1,5 +1,5 @@
 .img {
-  background-color: rgb(195 167 215 / 50%);
+  background-color: var(--theme-surface-muted);
 }
 
 .fifthstable {

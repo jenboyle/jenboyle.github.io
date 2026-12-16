@@ -1,9 +1,9 @@
 .a {
-  background-color: lavenderblush;
+  background-color: var(--theme-surface);
   padding: 10px;
   text-decoration: none;
   font: inherit;
-  color: darkslateblue;
+  color: var(--theme-link);
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -19,14 +19,14 @@
 .li {
   justify-content: space-between;
   display: flex;
-  background-color: lavenderblush;
+  background-color: var(--theme-surface);
   align-items: center;
   box-sizing: border-box;
   padding-left: 15px;
 }
 
 .div {
-  background-color: lavenderblush;
+  background-color: var(--theme-surface);
   align-self: center;
   margin-right: 15px;
   display: flex;

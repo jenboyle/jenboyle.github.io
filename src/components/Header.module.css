@@ -64,7 +64,7 @@
     width: 100%;
     justify-content: flex-start;
     padding: 10px;
-    background-color: rgba(234, 217, 234, 0.95);
+    background-color: var(--theme-header);
     z-index: 1001;
   }
 

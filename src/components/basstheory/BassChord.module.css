@@ -3,7 +3,7 @@
   display: inline-block;
   margin-left: 15px;
   padding: 20px 5px 0 20px;
-  background-color: #653d650d;
+  background-color: var(--theme-chord-surface);
   margin-bottom: 15px;
 }
 

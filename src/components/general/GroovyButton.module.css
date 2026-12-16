@@ -15,7 +15,7 @@
   background: linear-gradient(
     135deg,
     rgba(0, 0, 0, 0.8),
-    rgba(255, 105, 180, 0.8)
+    var(--theme-hover-end)
   );
   cursor: pointer;
   transition: all 0.3s ease;
@@ -31,7 +31,7 @@
 
 .jambuttons:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.5);
+  box-shadow: 0 0 0 3px var(--theme-focus);
 }
 
 .div {

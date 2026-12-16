@@ -6,7 +6,9 @@
   font-size: 1rem;
   color: #2c2c2c;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
   border-radius: 0;
 }
 
@@ -15,17 +17,24 @@
   background: linear-gradient(
     to right,
     rgba(0, 0, 0, 0.8),
-    rgba(255, 105, 180, 0.8)
+    var(--theme-hover-end)
   );
   color: white;
   border-radius: 9px;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .nav :global(.active) {
-  background: radial-gradient(circle at center, #555, #2a1b26, #50253f);
-  color: #ff69b4;
-  text-shadow: 0 0 2px rgba(255, 105, 180, 0.6);
+  background: radial-gradient(
+    circle at center,
+    var(--theme-active-center),
+    var(--theme-active-middle),
+    var(--theme-active-edge)
+  );
+  color: var(--theme-accent);
+  text-shadow: 0 0 2px var(--theme-accent-glow);
   font-weight: 600;
   border-radius: 9px;
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
@@ -54,7 +63,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  background: #e7e3e5;
+  background: var(--theme-surface-muted);
   border-radius: 9px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   overflow-x: auto;
@@ -64,12 +73,19 @@
 
 .excessnav {
   list-style: none;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       circle at center,
       rgba(255, 255, 255, 0.4),
       transparent 70%
     ),
-    linear-gradient(135deg, #cdb4db 0%, #e3d6ed 40%, #f3e9f8 80%, #f3c2e8 100%);
+    linear-gradient(
+      135deg,
+      var(--theme-menu-start) 0%,
+      var(--theme-menu-middle) 40%,
+      var(--theme-menu-light) 80%,
+      var(--theme-menu-end) 100%
+    );
   border-radius: 9px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -92,13 +108,20 @@
   display: block;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .overlay li.active {
-  background: radial-gradient(circle at center, #555, #2a1b26, #50253f);
-  color: #ff69b4;
-  text-shadow: 0 0 2px rgba(255, 105, 180, 0.6);
+  background: radial-gradient(
+    circle at center,
+    var(--theme-active-center),
+    var(--theme-active-middle),
+    var(--theme-active-edge)
+  );
+  color: var(--theme-accent);
+  text-shadow: 0 0 2px var(--theme-accent-glow);
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
@@ -109,7 +132,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  background: #e7e3e5;
+  background: var(--theme-surface-muted);
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   overflow-x: auto;

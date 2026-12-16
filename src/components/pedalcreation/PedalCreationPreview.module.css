@@ -1,9 +1,9 @@
 .boximg {
   padding: 10px;
   max-width: 96%;
-  border: 5px #534b56d9 solid;
+  border: 5px var(--theme-border) solid;
   margin: 1%;
-  background-color: lavenderblush;
+  background-color: var(--theme-surface);
 }
 
 .overridebigheader {
@@ -14,7 +14,7 @@
 .a {
   text-decoration: none;
 
-  color: darkslateblue;
+  color: var(--theme-link);
   line-height: 30px;
   font-weight: bold;
 }

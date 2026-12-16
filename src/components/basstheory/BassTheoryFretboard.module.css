@@ -72,7 +72,7 @@
   padding: 16px 20px 12px 45px;
   border: none;
   border-bottom: 1px solid #ddd;
-  background-color: lavenderblush;
+  background-color: var(--theme-surface);
   color: black;
 }
 
