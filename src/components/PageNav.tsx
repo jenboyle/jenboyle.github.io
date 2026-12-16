@@ -75,6 +75,9 @@ function PageNav() {
                 <NavLink to="/bass_vault">Bass Vault</NavLink>
               </li>
               <li onClick={hideExcess}>
+                <NavLink to="/cleaning_planner">Cleaning Planner</NavLink>
+              </li>
+              <li onClick={hideExcess}>
                 <NavLink to="/my_gear">Gear</NavLink>
               </li>
               <li onClick={hideExcess}>
