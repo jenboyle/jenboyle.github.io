@@ -83,7 +83,7 @@ export const allgear = [
             image2: "./gear/pedals/muff.jpeg",
             imagealt: "Distortion",
             description:
-              "I should use these more, I was given the silver one by my old band and used it in les pantalons.",
+              "I should use these more, I was given the silver one by my old band.",
           },
           {
             id: "9",
@@ -161,7 +161,7 @@ export const allgear = [
             image1: "./gear/pedals/tuner.jpg",
             imagealt: "Tuner",
             description:
-              "This tuner is really compact so it leaves space for more pedals and it is always on.",
+              "This tuner is really compact so it leaves space for more pedals and it is always on. I also have a TU-3.",
           },
         ],
       },
@@ -175,7 +175,7 @@ export const allgear = [
             image1: "./gear/interfaces/focusrite.png",
             imagealt: "Audio interface",
             description:
-              "This audio interface is awesome. I originally had a 2i2 and I upgraded to the 4i4 for the midi ports.",
+              "This is my audio interface. I originally had a 2i2 and I upgraded to the 4i4 for the midi ports.",
           },
         ],
       },
@@ -204,7 +204,7 @@ export const allgear = [
             image1: "./gear/basstrap.jpg",
             imagealt: "Bass trap",
             description:
-              "I think I noticed a difference when I first got this for the garage. Some people use acoustic foam panels, but I had done some reading and decided to get a bass trap. I have 2 as I ordered one and it went missing so I ordered another and the first showed up a good time later and the company allowed to keep it for free!",
+              "I noticed a difference when I got this for the garage. Some people use acoustic foam panels, but I had done some reading and decided to get a bass trap.",
           },
         ],
       },

@@ -1,7 +1,3 @@
-.back {
-  float: right;
-}
-
 .chord {
   border-collapse: collapse;
   border: 3px var(--theme-link) solid;

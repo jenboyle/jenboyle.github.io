@@ -6,6 +6,7 @@ import { useTool } from "../../context/ToolContext";
 import BassTheoryKeyChoice from "./BassTheoryKeyChoice";
 import GroovyButton from "../general/GroovyButton";
 import { theoryNavList } from "./theoryNavList";
+import { HiArrowLeft } from "react-icons/hi";
 
 function BassTheory({ initialKey = "aflatmajor" }) {
   const [selectedKey, setSelectedKey] = useState(initialKey);
@@ -68,11 +69,24 @@ function BassTheory({ initialKey = "aflatmajor" }) {
 
   return (
     <>
-      <GroovyButton handleClick={showDD}>
-        {theoryNavList.map((tnl) =>
-          tnl.jsonfile === selectedKey ? tnl.displaykey : null
+      <div className={styles.theoryNavigation}>
+        {previousKey.length > 0 && (
+          <button
+            className={styles.backButton}
+            type="button"
+            aria-label="Back to previous theory"
+            title="Back to previous theory"
+            onClick={() => setSelectedKey(previousKey)}
+          >
+            <HiArrowLeft aria-hidden="true" />
+          </button>
         )}
-      </GroovyButton>
+        <GroovyButton handleClick={showDD} customStyles={styles.theorySelector}>
+          {theoryNavList.map((tnl) =>
+            tnl.jsonfile === selectedKey ? tnl.displaykey : null
+          )}
+        </GroovyButton>
+      </div>
       {ddVis && (
         <BassTheoryKeyChoice
           handleTheorySelection={handleTheorySelection}
@@ -86,8 +100,6 @@ function BassTheory({ initialKey = "aflatmajor" }) {
             jsonfile={selectedKey}
             handleNavTheory={handleNavTheory}
             context={context}
-            onSelectKey={setSelectedKey}
-            previousKey={previousKey}
           />
         </div>
         <div className={styles.theoryclear}></div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import commonStyles from "../general/GroovyStyles.module.css";
 import styles from "./BassTheoryContent.module.css";
 //import TheoryTab from "./TheoryTab";
@@ -17,8 +17,6 @@ interface TheoryProps {
   jsonfile: string;
   handleNavTheory: (key: string, context: string) => void;
   context: string;
-  onSelectKey: React.Dispatch<React.SetStateAction<string>>;
-  previousKey: string;
 }
 
 export type FretType = {
@@ -129,8 +127,6 @@ function BassTheoryContent({
   jsonfile,
   handleNavTheory,
   context,
-  onSelectKey,
-  previousKey,
 }: TheoryProps) {
   const [theoryJson, setTheoryJson] = useState<TheoryType>();
   const [isLoading, setIsLoading] = useState(false);
@@ -169,15 +165,15 @@ function BassTheoryContent({
       }
       fetchTheory();
     },
-    [jsonfile]
+    [jsonfile],
   );
 
-  function aka(jsong: string) {
-    if (jsong.indexOf("Major") != -1) return "AKA: Ionian Mode";
-    else {
-      return "AKA: Aeolian Mode/Natural Minor Scale";
-    }
-  }
+  // function aka(jsong: string) {
+  //   if (jsong.indexOf("Major") != -1) return "AKA: Ionian Mode";
+  //   else {
+  //     return "AKA: Aeolian Mode/Natural Minor Scale";
+  //   }
+  // }
 
   // function handleBack() {
   //   //navigate(-1);
@@ -209,19 +205,10 @@ function BassTheoryContent({
     <div>
       {theoryJson && !isLoading ? (
         <div>
-          <p className={commonStyles.p}>
-            {theoryJson.song}{" "}
-            <span className={styles.back}>
-              {previousKey?.length > 0 ? (
-                <a onClick={() => onSelectKey(previousKey)}>back</a>
-              ) : null}
-            </span>
-          </p>
-
           {theoryJson.key ? (
             <>
-              <p className={commonStyles.p}>{aka(theoryJson.song)}</p>
-              <p className={commonStyles.p}>Key:{theoryJson.key}</p>
+              {/* <p className={commonStyles.p}>{aka(theoryJson.song)}</p> */}
+              {/* <p className={commonStyles.p}>Key:{theoryJson.key}</p> */}
               <GroovyTools
                 key={theoryJson.drone}
                 drone={
