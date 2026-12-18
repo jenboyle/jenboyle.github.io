@@ -1,0 +1,1 @@
+import{j as s}from"./index-C1Wt3jOa.js";const t=[{task:"Recycle"},{task:"Table"},{task:"Empty Current Bin"}];function e(){return s.jsxs("div",{children:[s.jsx("h2",{children:"Daily Tasks"}),s.jsx("ul",{children:t.map((n,a)=>s.jsx("li",{children:n.task},a))})]})}function r(){return s.jsx(e,{})}export{r as default};
