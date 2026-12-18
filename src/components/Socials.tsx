@@ -5,13 +5,14 @@ import IconButton from "@mui/material/IconButton";
 import EmailIcon from "@mui/icons-material/Email";
 import styles from "./Socials.module.css";
 
-const EtsyIcon = () => <img src="./images/icons/etsy.png"></img>;
+const EtsyIcon = () => <img src="./images/icons/etsy.png" alt="" />;
 
 function Socials() {
   return (
     <footer className={styles.footer}>
       <IconButton
         href="https://www.instagram.com/groovyjenbass"
+        aria-label="Instagram"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -19,6 +20,7 @@ function Socials() {
       </IconButton>
       <IconButton
         href="https://www.tiktok.com/@groovyjenbass"
+        aria-label="TikTok"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -26,6 +28,7 @@ function Socials() {
       </IconButton>
       <IconButton
         href="mailto:groovyjenbass@gmail.com"
+        aria-label="Email"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -33,6 +36,7 @@ function Socials() {
       </IconButton>
       <IconButton
         href="https://snapchat.com/t/JI7EOtUJ"
+        aria-label="Snapchat"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -40,6 +44,7 @@ function Socials() {
       </IconButton>
       <IconButton
         href="https://twitter.com/@JenCBoyle1"
+        aria-label="X"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -47,6 +52,7 @@ function Socials() {
       </IconButton>
       <IconButton
         href="https://youtube.com/@groovyjen?feature=shared"
+        aria-label="YouTube"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -54,6 +60,7 @@ function Socials() {
       </IconButton>
       <IconButton
         href="https://www.etsy.com/shop/GroovyJenCreations"
+        aria-label="Etsy"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -82,7 +89,7 @@ const InstaIcon = createSvgIcon(
       ></image>
     </g>
   </svg>,
-  "Insta"
+  "Insta",
 );
 
 const TiktokIcon = createSvgIcon(
@@ -120,7 +127,7 @@ const TiktokIcon = createSvgIcon(
       </g>
     </g>
   </svg>,
-  "TikTok"
+  "TikTok",
 );
 
 const SnapIcon = createSvgIcon(
@@ -154,7 +161,7 @@ const SnapIcon = createSvgIcon(
       />
     </g>
   </svg>,
-  "Snap"
+  "Snap",
 );
 
 const XIcon = createSvgIcon(
@@ -173,7 +180,7 @@ const XIcon = createSvgIcon(
       <path d="M21.15979,1H2.84021C1.823853,1,1,1.823853,1,2.84021v18.31958C1,22.176147,1.823853,23,2.84021,23h18.31958   C22.176147,23,23,22.176147,23,21.15979V2.84021C23,1.823853,22.176147,1,21.15979,1z M15.235352,20l-4.362549-6.213013   L5.411438,20H4l6.246887-7.104675L4,4h4.764648l4.130127,5.881958L18.06958,4h1.411377l-5.95697,6.775635L20,20H15.235352z" />
     </g>
   </svg>,
-  "X"
+  "X",
 );
 
 const YouTubeIcon = createSvgIcon(
@@ -202,6 +209,6 @@ const YouTubeIcon = createSvgIcon(
       />
     </g>
   </svg>,
-  "YouTube"
+  "YouTube",
 );
 export default Socials;
