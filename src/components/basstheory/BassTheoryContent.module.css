@@ -4,14 +4,14 @@
 
 .chord {
   border-collapse: collapse;
-  border: 3px darkolivegreen solid;
+  border: 3px var(--theme-link) solid;
   margin-bottom: 20px;
   margin-left: 15px;
 }
 
 .chord th,
 .chord td {
-  border: 3px darkolivegreen solid;
+  border: 3px var(--theme-link) solid;
   border-bottom: 0px;
 }
 
