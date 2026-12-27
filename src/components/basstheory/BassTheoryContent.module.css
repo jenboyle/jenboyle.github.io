@@ -17,15 +17,6 @@
   padding-right: 10px;
 }
 
-.chord td a {
-  text-decoration: none;
-  color: var(--theme-link);
-}
-
-.chord td a:hover {
-  background-color: whitesmoke;
-}
-
 .fifthstable {
   border-collapse: collapse;
   margin-bottom: 20px;

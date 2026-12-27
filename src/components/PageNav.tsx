@@ -94,11 +94,7 @@ function PageNav() {
               <li onClick={hideExcess}>
                 <NavLink to="/cubase">Cubase</NavLink>
               </li>
-              <li onClick={hideExcess}>
-                <NavLink reloadDocument to="/games">
-                  Games
-                </NavLink>
-              </li>
+
               <li onClick={hideExcess}>
                 <NavLink to="/bass_vault">Bass Vault</NavLink>
               </li>
@@ -106,13 +102,7 @@ function PageNav() {
                 <NavLink to="/my_gear">Gear</NavLink>
               </li>
               <li onClick={hideExcess}>
-                <NavLink to="/groovy_designs">Groovy Designs</NavLink>
-              </li>
-              <li onClick={hideExcess}>
                 <NavLink to="/improvisation">Improvisation</NavLink>
-              </li>
-              <li onClick={hideExcess}>
-                <NavLink to="/keys">Keys</NavLink>
               </li>
 
               <li onClick={hideExcess}>
@@ -149,9 +139,20 @@ function PageNav() {
                 <NavLink to="/cleaning_planner">Cleaning Planner</NavLink>
               </li>
               <li onClick={hideExcess}>
+                <NavLink reloadDocument to="/games">
+                  Games
+                </NavLink>
+              </li>
+              <li onClick={hideExcess}>
+                <NavLink to="/groovy_designs">Groovy Designs</NavLink>
+              </li>
+              <li onClick={hideExcess}>
                 <NavLink to="/groovy_nail_designer">
                   Groovy Nail Designer
                 </NavLink>
+              </li>
+              <li onClick={hideExcess}>
+                <NavLink to="/keys">Keys</NavLink>
               </li>
             </ul>
           </div>,

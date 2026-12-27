@@ -15,14 +15,7 @@
 }
 
 .a {
-  text-decoration: underline;
-  color: var(--theme-link);
   line-height: 30px;
-  font-weight: bold;
-}
-
-.a:hover {
-  background-color: whitesmoke;
 }
 
 .article {
