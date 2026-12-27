@@ -6,8 +6,8 @@ function AboutMe() {
   return (
     <>
       <GroovyArticle>
-        Join me in my bass journey. I have been playing bass in my spare time
-        for a decade. I am a programmer and I always wanted to create a music
+        Join me on my bass journey. I have been playing bass in my spare time
+        for 12 years. I am a programmer and I always wanted to create a music
         website.
       </GroovyArticle>
       <GroovyArticle>
@@ -16,10 +16,10 @@ function AboutMe() {
         years I have struggled a bit with{" "}
         <Link to="/improvisation">improvisation</Link> so I have shared how I
         improvise. I have a lot of pedals - some info in the{" "}
-        <Link to="/my_gear">gear</Link> section. The past year I have been
-        dabbling into <Link to="/percussion">percussion</Link>. I am going to
-        learn more <Link to="/">theory</Link>. A practice{" "}
-        <Link to="/jam_time">jam</Link> area.
+        <Link to="/my_gear">gear</Link> section. I enjoy dabbling into{" "}
+        <Link to="/percussion">percussion</Link>. I am going to learn more{" "}
+        <Link to="/">theory</Link>. A practice <Link to="/jam_time">jam</Link>{" "}
+        area.
       </GroovyArticle>
       <GroovyArticle customStyles={styles.overridegeneralarticleheader}>
         Qualifications

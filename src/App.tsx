@@ -3,6 +3,7 @@ import { HashRouter, Route, Routes } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import LoadingSpinner from "./components/LoadingSpinner";
 import { ToolProvider } from "./context/ToolContext";
+import { MenuProvider } from "./context/MenuContext";
 import ScrollToTop from "./ScrollToTop";
 
 const Transcriptions = lazy(() => import("./pages/Transcriptions"));
@@ -34,52 +35,61 @@ function App() {
       <HashRouter>
         <ScrollToTop />
         <ToolProvider>
-          <Header />
-          <main>
+          <MenuProvider>
+            <Header />
+            <main>
+              <Suspense fallback={<LoadingSpinner />}>
+                <Routes>
+                  <Route path="/" element={<BassTheory />}></Route>
+                  <Route path="about_me" element={<AboutMe />}></Route>
+                  <Route
+                    path="improvisation"
+                    element={<Improvisation />}
+                  ></Route>
+                  <Route path="bass_vault" element={<BassVault />}></Route>
+                  <Route
+                    path="cleaning_planner"
+                    element={<CleaningPlanner />}
+                  ></Route>
+                  <Route path="my_gear" element={<MyGear />}></Route>
+                  <Route path="my_content" element={<MyContent />}></Route>
+                  <Route
+                    path="pedal_creation"
+                    element={<PedalCreation />}
+                  ></Route>
+                  <Route
+                    path="transcriptions"
+                    element={<Transcriptions />}
+                  ></Route>
+                  <Route path="jam_time" element={<JamTime />}></Route>
+                  <Route path="cubase" element={<Cubase />}></Route>
+                  <Route
+                    path="groovy_designs"
+                    element={<GroovyDesigns />}
+                  ></Route>
+                  <Route
+                    path="groovy_nail_designer"
+                    element={<GroovyNailDesigner />}
+                  ></Route>
+                  <Route path="percussion" element={<Percussion />}></Route>
+                  <Route
+                    path="practice_plan"
+                    element={<PracticePlan />}
+                  ></Route>
+                  <Route path="games" element={<Games />}></Route>
+                  <Route path="keys" element={<Keys />}></Route>
+                  <Route path="blogs" element={<Blogs />}></Route>
+                  <Route path="tips" element={<Tips />}></Route>
+                  <Route path="*" element={<PageNotFound />}></Route>
+                </Routes>
+              </Suspense>
+            </main>
             <Suspense fallback={<LoadingSpinner />}>
-              <Routes>
-                <Route path="/" element={<BassTheory />}></Route>
-                <Route path="about_me" element={<AboutMe />}></Route>
-                <Route path="improvisation" element={<Improvisation />}></Route>
-                <Route path="bass_vault" element={<BassVault />}></Route>
-                <Route
-                  path="cleaning_planner"
-                  element={<CleaningPlanner />}
-                ></Route>
-                <Route path="my_gear" element={<MyGear />}></Route>
-                <Route path="my_content" element={<MyContent />}></Route>
-                <Route
-                  path="pedal_creation"
-                  element={<PedalCreation />}
-                ></Route>
-                <Route
-                  path="transcriptions"
-                  element={<Transcriptions />}
-                ></Route>
-                <Route path="jam_time" element={<JamTime />}></Route>
-                <Route path="cubase" element={<Cubase />}></Route>
-                <Route
-                  path="groovy_designs"
-                  element={<GroovyDesigns />}
-                ></Route>
-                <Route
-                  path="groovy_nail_designer"
-                  element={<GroovyNailDesigner />}
-                ></Route>
-                <Route path="percussion" element={<Percussion />}></Route>
-                <Route path="practice_plan" element={<PracticePlan />}></Route>
-                <Route path="games" element={<Games />}></Route>
-                <Route path="keys" element={<Keys />}></Route>
-                <Route path="blogs" element={<Blogs />}></Route>
-                <Route path="tips" element={<Tips />}></Route>
-                <Route path="*" element={<PageNotFound />}></Route>
-              </Routes>
+              <Socials />
             </Suspense>
-          </main>
+          </MenuProvider>
         </ToolProvider>
       </HashRouter>
-
-      <Socials />
     </>
   );
 }

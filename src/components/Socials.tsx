@@ -3,11 +3,29 @@
 import { createSvgIcon } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import EmailIcon from "@mui/icons-material/Email";
+import { NavLink } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { CgClose } from "react-icons/cg";
+import { FaGrinHearts } from "react-icons/fa";
+import { useTool } from "../context/ToolContext";
+import { useMenu } from "../context/MenuContext";
+import commonStyles from "./general/GroovyStyles.module.css";
+import menuStyles from "./PageNav.module.css";
 import styles from "./Socials.module.css";
 
 const EtsyIcon = () => <img src="./images/icons/etsy.png" alt="" />;
 
 function Socials() {
+  const { openMenu, setOpenMenu } = useMenu();
+  const hobbiesOpen = openMenu === "hobbies";
+  const { dronePlaying, toggleDronePlaying } = useTool();
+
+  function handleNavChange() {
+    if (dronePlaying) {
+      toggleDronePlaying();
+    }
+  }
+
   return (
     <footer className={styles.footer}>
       <IconButton
@@ -66,6 +84,54 @@ function Socials() {
       >
         <EtsyIcon />
       </IconButton>
+      <IconButton
+        onClick={() =>
+          setOpenMenu((current) =>
+            current === "hobbies" ? null : "hobbies",
+          )
+        }
+        aria-label="Hobbies menu"
+        aria-expanded={hobbiesOpen}
+      >
+        {hobbiesOpen ? <CgClose /> : <FaGrinHearts />}
+      </IconButton>
+      {hobbiesOpen &&
+        createPortal(
+          <div className={`${commonStyles.overlay} ${menuStyles.menuOverlay}`}>
+            <ul onClick={handleNavChange} className={menuStyles.excessnav}>
+              <li>
+                <button
+                  type="button"
+                  className={menuStyles.closeMenu}
+                  onClick={() => setOpenMenu(null)}
+                  aria-label="Close hobbies menu"
+                >
+                  <CgClose />
+                </button>
+              </li>
+              <li onClick={() => setOpenMenu(null)}>
+                <NavLink to="/cleaning_planner">Cleaning Planner</NavLink>
+              </li>
+              <li onClick={() => setOpenMenu(null)}>
+                <NavLink reloadDocument to="/games">
+                  Games
+                </NavLink>
+              </li>
+              <li onClick={() => setOpenMenu(null)}>
+                <NavLink to="/groovy_designs">Groovy Designs</NavLink>
+              </li>
+              <li onClick={() => setOpenMenu(null)}>
+                <NavLink to="/groovy_nail_designer">
+                  Groovy Nail Designer
+                </NavLink>
+              </li>
+              <li onClick={() => setOpenMenu(null)}>
+                <NavLink to="/keys">Keys</NavLink>
+              </li>
+            </ul>
+          </div>,
+          document.body,
+        )}
     </footer>
   );
 }
