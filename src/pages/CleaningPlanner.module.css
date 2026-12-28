@@ -1,0 +1,517 @@
+.planner {
+  color: #203d3b;
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 2rem 0 4rem;
+  text-align: left;
+}
+
+.header {
+  align-items: flex-end;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding: 1rem 0 2rem;
+}
+
+.eyebrow {
+  color: #34766d;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  margin: 0 0 0.6rem;
+}
+
+.header h1 {
+  color: #173c38;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+
+.intro,
+.boardHeading p {
+  color: #526e69;
+  margin: 0.6rem 0 0;
+}
+
+.headerActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.progress {
+  color: #526e69;
+  font-size: 0.85rem;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.progress strong {
+  color: #1d5b50;
+  font-size: 1.2rem;
+}
+
+.reset {
+  background: #245c53;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.8rem 1.1rem;
+  white-space: nowrap;
+}
+
+.boardHeading {
+  align-items: flex-end;
+  border-top: 1px solid #bbd4cc;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+}
+
+.boardHeading h2 {
+  color: #203d3b;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.boardHeading p {
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.legend {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.legend span {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.legend i {
+  border-radius: 50%;
+  height: 0.65rem;
+  width: 0.65rem;
+}
+
+.dailyDot {
+  background: #4b9e8d;
+}
+.weeklyDot {
+  background: #b477a3;
+}
+.monthlyDot {
+  background: #6a83b5;
+}
+.customDot {
+  background: #c57d42;
+}
+.importantDot {
+  background: #37346f;
+}
+
+.customSection {
+  background: #fffaf3;
+  border: 1px solid #ead7bf;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  padding: 1.2rem;
+}
+
+.customHeading h2 {
+  color: #203d3b;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.customHeading p {
+  color: #526e69;
+  font-size: 0.85rem;
+  margin: 0.4rem 0 1rem;
+}
+
+.customForm {
+  align-items: end;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+
+.customForm label {
+  color: #26443e;
+  display: grid;
+  font-size: 0.8rem;
+  font-weight: 700;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.customForm input,
+.customForm select {
+  background: #fff;
+  border: 1px solid #b9c9c4;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #26443e;
+  font: inherit;
+  font-weight: 400;
+  min-height: 2.5rem;
+  min-width: 0;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+.nameField {
+  grid-column: span 2;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.formActions button {
+  background: #245c53;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.8rem;
+}
+
+.formActions .cancelEdit {
+  background: #65756f;
+}
+
+.scrollHint {
+  color: #526e69;
+  display: none;
+  font-size: 0.75rem;
+  margin: 0 0 0.6rem;
+}
+
+.boardScroll {
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+}
+
+.board {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(7, minmax(135px, 1fr));
+  min-width: 1000px;
+}
+
+.day {
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(111, 157, 145, 0.25);
+  border-radius: 14px;
+  min-height: 330px;
+  padding: 0.7rem;
+}
+
+.today {
+  background: #f3edf9;
+  border-color: #ae98c5;
+  box-shadow: inset 0 0 0 1px #ae98c5;
+}
+
+.todayBadge {
+  background: #64497d;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.6rem;
+}
+
+.day h3 {
+  color: #375d56;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  margin: 0;
+  padding: 0.45rem 0.15rem 0.9rem;
+}
+
+.goalWarning {
+  background: #fff1d9;
+  border: 1px solid #eacb91;
+  border-radius: 8px;
+  color: #704b16;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 0.6rem;
+  padding: 0.5rem;
+}
+
+.tasks {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.task {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 72px;
+  padding: 0.7rem 0.55rem;
+}
+
+.daily {
+  background: #d7eee7;
+  border-color: #b9ddd1;
+}
+
+.weekly {
+  background: #f1e2ed;
+  border-color: #e4c9dc;
+}
+
+.monthly {
+  background: #e2e8f4;
+  border-color: #c7d2e8;
+}
+
+.custom {
+  background: #f9ead8;
+  border-color: #eac9a3;
+}
+
+.important:not(.completed) {
+  background: #37346f;
+  border-color: #242154;
+  border-left: 4px solid #aeb8ff;
+}
+
+.important:not(.completed) .taskType,
+.important:not(.completed) .taskName,
+.important:not(.completed) .taskActions button {
+  color: #fff;
+}
+
+.important:not(.completed) input {
+  accent-color: #fff;
+}
+
+.taskLabel {
+  align-items: flex-start;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task input {
+  accent-color: #276f60;
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 1rem;
+  margin: 0.1rem 0 0;
+  width: 1rem;
+}
+
+.taskContent {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.taskType {
+  color: #397567;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.weekly .taskType {
+  color: #875476;
+}
+
+.monthly .taskType {
+  color: #536b9a;
+}
+
+.custom .taskType {
+  color: #805020;
+}
+
+.taskActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  padding-left: 1.5rem;
+}
+
+.taskActions button {
+  background: transparent;
+  border: 0;
+  color: #65431f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0;
+  text-decoration: underline;
+}
+
+.taskName {
+  color: #26443e;
+  font-size: 0.79rem;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.completed {
+  background: #e5e7e7;
+  border-color: #cbd0cf;
+}
+.completed input {
+  accent-color: #687371;
+}
+.completed .taskType,
+.completed .taskName {
+  color: #596361;
+}
+.completed .taskName {
+  text-decoration: line-through;
+}
+
+.bucket {
+  border-top: 1px solid #bbd4cc;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+.bucketHeading {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.bucketHeading h2 {
+  color: #203d3b;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.bucketHeading p,
+.bucketNote {
+  color: #526e69;
+  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+}
+
+.bucketCount {
+  background: #f1e2ed;
+  border-radius: 999px;
+  color: #754968;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.4rem 0.75rem;
+  white-space: nowrap;
+}
+
+.bucketGrid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.bucketTask {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #dfcfdb;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  justify-content: space-between;
+  padding: 0.85rem;
+}
+
+.bucketTask label {
+  color: #26443e;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.bucketTask select {
+  background: #fff;
+  border: 1px solid #b9c9c4;
+  border-radius: 6px;
+  color: #26443e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.45rem;
+  width: 100%;
+}
+
+.bucketNote { margin-top: 0.8rem; }
+
+.monthlyBucketTask {
+  border-color: #c7d2e8;
+}
+
+.monthlyActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: flex-end;
+}
+
+.monthlyCount {
+  background: #e2e8f4;
+  border-radius: 999px;
+  color: #4b5e85;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.4rem 0.75rem;
+  white-space: nowrap;
+}
+
+.resetMonth {
+  background: #536b9a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.55rem 0.8rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 1050px) {
+  .scrollHint {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .planner {
+    padding-top: 1rem;
+  }
+  .header,
+  .boardHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .header {
+    gap: 1rem;
+  }
+  .nameField {
+    grid-column: auto;
+  }
+}
