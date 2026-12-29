@@ -1,0 +1,1 @@
+System.register(["./index-legacy-CHXLonvi.js"],function(e,t){"use strict";var n;return{setters:[e=>{n=e.j}],execute:function(){e("default",function(){return n.jsx("div",{children:"PageNotFound"})})}}});
