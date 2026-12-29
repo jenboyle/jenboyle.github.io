@@ -86,9 +86,7 @@ function Socials() {
       </IconButton>
       <IconButton
         onClick={() =>
-          setOpenMenu((current) =>
-            current === "hobbies" ? null : "hobbies",
-          )
+          setOpenMenu((current) => (current === "hobbies" ? null : "hobbies"))
         }
         aria-label="Hobbies menu"
         aria-expanded={hobbiesOpen}
@@ -111,6 +109,9 @@ function Socials() {
               </li>
               <li onClick={() => setOpenMenu(null)}>
                 <NavLink to="/cleaning_planner">Cleaning Planner</NavLink>
+              </li>
+              <li onClick={() => setOpenMenu(null)}>
+                <NavLink to="/food_diary">Food Diary</NavLink>
               </li>
               <li onClick={() => setOpenMenu(null)}>
                 <NavLink reloadDocument to="/games">

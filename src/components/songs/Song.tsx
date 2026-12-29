@@ -70,7 +70,7 @@ function Song({ jsonfile }: SongProps) {
       }
       fetchSong();
     },
-    [jsonfile]
+    [jsonfile],
   );
 
   // allows unmute but more errors in console

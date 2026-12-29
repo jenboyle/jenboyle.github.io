@@ -13,6 +13,7 @@ const AboutMe = lazy(() => import("./pages/AboutMe"));
 const BassTheory = lazy(() => import("./pages/BassTheory"));
 const BassVault = lazy(() => import("./pages/BassVault"));
 const CleaningPlanner = lazy(() => import("./pages/CleaningPlanner"));
+const FoodDiary = lazy(() => import("./pages/FoodDiary"));
 const JamTime = lazy(() => import("./pages/JamTime"));
 const Games = lazy(() => import("./pages/Games"));
 const Keys = lazy(() => import("./pages/Keys"));
@@ -51,6 +52,7 @@ function App() {
                     path="cleaning_planner"
                     element={<CleaningPlanner />}
                   ></Route>
+                  <Route path="food_diary" element={<FoodDiary />}></Route>
                   <Route path="my_gear" element={<MyGear />}></Route>
                   <Route path="my_content" element={<MyContent />}></Route>
                   <Route
