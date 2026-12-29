@@ -1,6 +1,6 @@
 import { useState } from "react";
-import commonStyles from "../general/GroovyStyles.module.css";
 import styles from "./JamGuitarStrum.module.css";
+import cardStyles from "./JamCard.module.css";
 import { strums } from "./strums";
 import GroovyButton from "../general/GroovyButton";
 
@@ -16,41 +16,41 @@ function JamGuitarStrum() {
   }
 
   return (
-    <>
-      <div className={styles.jambtn}>
-        <GroovyButton handleClick={handleClick}>Guitar Strum</GroovyButton>
+    <section className={cardStyles.card}>
+      <div className={cardStyles.cardHeader}>
+        <span className={cardStyles.eyebrow}>02 · Rhythm</span>
+        <h2 className={cardStyles.title}>Guitar strum</h2>
       </div>
-      <div className={commonStyles.div} data-testid="jamStrum">
-        <table className={styles.table}>
-          <tbody>
-            <tr>
-              {randomPattern > -1
-                ? strums[0].strums[randomPattern].beat
-                    .split(",")
-                    .map((item, index) => (
-                      <td key={index} className={styles.strumcolour}>
-                        {item}
-                      </td>
-                    ))
-                : null}
-            </tr>
-            <tr>
-              {randomPattern > -1
-                ? strums[0].strums[randomPattern].pattern
-                    .split(",")
-                    .map((item, index) => (
-                      <td key={index} className={styles.td}>{`${
-                        item === "D" ? "⬇" : ""
-                      }${item === "U" ? "🔺" : ""}${
-                        item === "G" ? "👻" : ""
-                      }`}</td>
-                    ))
-                : null}
-            </tr>
-          </tbody>
-        </table>
+      <GroovyButton handleClick={handleClick}>Guitar Strum</GroovyButton>
+      <div className={cardStyles.result} data-testid="jamStrum">
+        {randomPattern > -1 ? (
+          <table className={styles.table}>
+            <tbody>
+              <tr>
+                {strums[0].strums[randomPattern].beat
+                  .split(",")
+                  .map((item, index) => (
+                    <td key={index} className={styles.strumcolour}>
+                      {item}
+                    </td>
+                  ))}
+              </tr>
+              <tr>
+                {strums[0].strums[randomPattern].pattern
+                  .split(",")
+                  .map((item, index) => (
+                    <td key={index} className={styles.td}>{`${
+                      item === "D" ? "⬇" : ""
+                    }${item === "U" ? "🔺" : ""}${
+                      item === "G" ? "👻" : ""
+                    }`}</td>
+                  ))}
+              </tr>
+            </tbody>
+          </table>
+        ) : null}
       </div>
-    </>
+    </section>
   );
 }
 export default JamGuitarStrum;

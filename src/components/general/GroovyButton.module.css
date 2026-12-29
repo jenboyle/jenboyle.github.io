@@ -1,27 +1,26 @@
 .jambuttons:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.04);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 24px rgba(23, 63, 62, 0.24);
 }
 
 .jambuttons {
-  color: white;
   display: block;
-  padding: 14px 28px;
-  font-size: 18px;
-  font-weight: 500;
-  border-radius: 12px;
-  backdrop-filter: blur(4px);
-  background: linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0.8),
-    var(--theme-hover-end)
-  );
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  border: none;
+  min-width: 180px;
   margin: 0 auto;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #173f3e, #397c76);
+  box-shadow: 0 7px 18px rgba(23, 63, 62, 0.16);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
 }
 
 .jambuttons:active {

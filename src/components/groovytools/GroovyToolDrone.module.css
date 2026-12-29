@@ -1,16 +1,47 @@
 .tool {
-  background-color: #302c34;
-  margin-bottom: 5px;
-  margin-left: 15px;
-  color: white;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  color: #173f3e;
 }
 
 .play {
-  position: relative;
-  bottom: -6px;
-  left: 5px;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 12px;
+  background: #173f3e;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(23, 63, 62, 0.22);
+  transition:
+    transform 150ms ease,
+    background 150ms ease;
+}
+
+.play:hover {
+  transform: translateY(-2px);
+  background: #397c76;
 }
 
 .select {
-  font-size: 1em;
+  min-width: 0;
+  flex: 1;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid rgba(66, 109, 107, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #173f3e;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 3px solid rgba(46, 159, 146, 0.22);
+  outline-offset: 2px;
 }

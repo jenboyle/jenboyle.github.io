@@ -1,10 +1,13 @@
 .toolbar {
-  background-color: #302c34;
-  margin-bottom: 5px;
-  margin-left: 15px;
-  color: white;
   display: flex;
+  width: 320px;
+  max-width: 100%;
+  align-items: center;
   justify-content: space-between;
-  border: 2px steelblue solid;
-  width: 384px;
+  padding: 8px;
+  border: 1px solid rgba(66, 109, 107, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 28px rgba(31, 77, 74, 0.12);
+  backdrop-filter: blur(12px);
 }

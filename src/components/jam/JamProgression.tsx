@@ -1,6 +1,6 @@
 import { useState } from "react";
-import commonStyles from "../general/GroovyStyles.module.css";
 import styles from "./JamGuitarStrum.module.css";
+import cardStyles from "./JamCard.module.css";
 import { progressions } from "./progressions";
 import GroovyButton from "../general/GroovyButton";
 
@@ -13,43 +13,44 @@ function JamProgression() {
 
   function handleClick() {
     setRandomPattern(
-      randomNumInRange(0, progressions[0].progressions.length - 1)
+      randomNumInRange(0, progressions[0].progressions.length - 1),
     );
   }
 
   return (
-    <>
-      <GroovyButton handleClick={handleClick}>Guitar Progression</GroovyButton>
-
-      <div className={commonStyles.div} data-testid="jamProgDiv">
-        <table className={styles.table}>
-          <tbody>
-            <tr>
-              {randomPattern > -1
-                ? progressions[0].progressions[randomPattern].progression
-                    .split(",")
-                    .map((item, index) => (
-                      <td key={index} className={styles.strumcolour}>
-                        {item}
-                      </td>
-                    ))
-                : null}
-            </tr>
-            <tr>
-              {randomPattern > -1
-                ? progressions[0].progressions[randomPattern].num
-                    .split(",")
-                    .map((item, index) => (
-                      <td key={index} className={styles.td}>
-                        {item}
-                      </td>
-                    ))
-                : null}
-            </tr>
-          </tbody>
-        </table>
+    <section className={cardStyles.card}>
+      <div className={cardStyles.cardHeader}>
+        <span className={cardStyles.eyebrow}>03 · Structure</span>
+        <h2 className={cardStyles.title}>Build a progression</h2>
       </div>
-    </>
+      <GroovyButton handleClick={handleClick}>Guitar Progression</GroovyButton>
+      <div className={cardStyles.result} data-testid="jamProgDiv">
+        {randomPattern > -1 ? (
+          <table className={styles.table}>
+            <tbody>
+              <tr>
+                {progressions[0].progressions[randomPattern].progression
+                  .split(",")
+                  .map((item, index) => (
+                    <td key={index} className={styles.strumcolour}>
+                      {item}
+                    </td>
+                  ))}
+              </tr>
+              <tr>
+                {progressions[0].progressions[randomPattern].num
+                  .split(",")
+                  .map((item, index) => (
+                    <td key={index} className={styles.td}>
+                      {item}
+                    </td>
+                  ))}
+              </tr>
+            </tbody>
+          </table>
+        ) : null}
+      </div>
+    </section>
   );
 }
 export default JamProgression;

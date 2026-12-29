@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { allKeys } from "../allKeys";
-import commonStyles from "../general/GroovyStyles.module.css";
 import GroovyButton from "../general/GroovyButton";
 import { Link } from "react-router-dom";
+import styles from "./JamCard.module.css";
 
 function JamKey() {
   const [randomKey, setRandomKey] = useState(-1);
@@ -15,19 +15,14 @@ function JamKey() {
     setRandomKey(randomNumInRange(0, 29));
   }
 
-  // function handleNavTheory() {
-
-  // }
-  //<a onClick={() => handleNavTheory("fret_ionian")}>Ionian</a>
-
-  //<Link to="/bass_theory=">theory</Link>;
-
-  //<Link to="/bass_theory?key=fret_ionian">theory</Link>
-
   return (
-    <>
+    <section className={styles.card}>
+      <div className={styles.cardHeader}>
+        <span className={styles.eyebrow}>01 · Tonality</span>
+        <h2 className={styles.title}>Choose a key</h2>
+      </div>
       <GroovyButton handleClick={handleClick}>Key Generator</GroovyButton>
-      <div className={commonStyles.div} data-testid="jamKeyDiv">
+      <div className={styles.result} data-testid="jamKeyDiv">
         {randomKey > -1 ? (
           allKeys[0].keys[randomKey].link ? (
             <Link
@@ -41,7 +36,7 @@ function JamKey() {
           )
         ) : null}
       </div>
-    </>
+    </section>
   );
 }
 export default JamKey;

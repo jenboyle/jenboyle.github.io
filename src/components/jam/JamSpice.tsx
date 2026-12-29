@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { spices } from "./spices.ts";
-import commonStyles from "../general/GroovyStyles.module.css";
+import cardStyles from "./JamCard.module.css";
 import GroovyButton from "../general/GroovyButton.tsx";
 
 function JamSpice() {
@@ -19,13 +19,16 @@ function JamSpice() {
   }
 
   return (
-    <>
+    <section className={cardStyles.card}>
+      <div className={cardStyles.cardHeader}>
+        <span className={cardStyles.eyebrow}>04 · Wild card</span>
+        <h2 className={cardStyles.title}>Add some spice</h2>
+      </div>
       <GroovyButton handleClick={handleClick}>Spice It Up</GroovyButton>
-
-      <div className={commonStyles.div} data-testid="jamSpiceDiv">
+      <div className={cardStyles.result} data-testid="jamSpiceDiv">
         {random > -1 ? spices[0].spices[random].spice : null}
       </div>
-    </>
+    </section>
   );
 }
 export default JamSpice;
