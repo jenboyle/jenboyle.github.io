@@ -15,7 +15,7 @@ const days = [
 ] as const;
 
 type Day = (typeof days)[number];
-type Entry = { id: string; food: string; points: number };
+type Entry = { id: string; food: string; points: number; type?: "activity" };
 type Diary = Record<Day, Entry[]>;
 
 function emptyDiary(): Diary {
@@ -36,7 +36,8 @@ function readDiary(): Diary {
               typeof entry.id === "string" &&
               typeof entry.food === "string" &&
               typeof entry.points === "number" &&
-              Number.isFinite(entry.points),
+              Number.isFinite(entry.points) &&
+              (entry.type === undefined || entry.type === "activity"),
           );
         }
       }
@@ -48,7 +49,15 @@ function readDiary(): Diary {
 }
 
 function dayTotal(entries: Entry[]) {
-  return entries.reduce((sum, entry) => sum + entry.points, 0);
+  const food = entries.reduce(
+    (sum, entry) => sum + (entry.type === "activity" ? 0 : entry.points),
+    0,
+  );
+  const activity = entries.reduce(
+    (sum, entry) => sum + (entry.type === "activity" ? entry.points : 0),
+    0,
+  );
+  return Math.max(0, food - activity);
 }
 
 function format(value: number) {
@@ -63,11 +72,20 @@ function DayColumn({
 }: {
   day: Day;
   entries: Entry[];
-  onAdd: (day: Day, food: string, points: number) => void;
+  onAdd: (day: Day, food: string, points: number, type?: "activity") => void;
   onRemove: (day: Day, id: string) => void;
 }) {
   const [food, setFood] = useState("");
   const [points, setPoints] = useState("");
+  const [activity, setActivity] = useState("");
+  const [activityPoints, setActivityPoints] = useState("");
+  const foodEntries = entries.filter((entry) => entry.type !== "activity");
+  const activityEntries = entries.filter((entry) => entry.type === "activity");
+  const activityTotal = activityEntries.reduce(
+    (sum, entry) => sum + entry.points,
+    0,
+  );
+  const total = dayTotal(entries);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -80,6 +98,17 @@ function DayColumn({
     setPoints("");
   }
 
+  function submitActivity(event: FormEvent) {
+    event.preventDefault();
+    const value = Number(activityPoints);
+    if (activityPoints === "" || !Number.isFinite(value) || value < 0) {
+      return;
+    }
+    onAdd(day, activity.trim() || "Activity", value, "activity");
+    setActivity("");
+    setActivityPoints("");
+  }
+
   return (
     <section className={styles.day} aria-label={day}>
       <h2 className={styles.dayName}>{day}</h2>
@@ -88,7 +117,7 @@ function DayColumn({
         <span>Pts</span>
       </div>
       <ul className={styles.entries}>
-        {entries.map((entry) => (
+        {foodEntries.map((entry) => (
           <li key={entry.id} className={styles.entry}>
             <span className={styles.food}>{entry.food}</span>
             <span className={styles.pts}>{format(entry.points)}</span>
@@ -122,9 +151,59 @@ function DayColumn({
         />
         <button type="submit">Add</button>
       </form>
-      <p className={styles.dayTotal}>
-        Total <strong>{format(dayTotal(entries))}</strong>
+      <div className={styles.columnHead}>
+        <span>Activity</span>
+        <span>Pts earned</span>
+      </div>
+      <ul className={styles.activityEntries}>
+        {activityEntries.map((entry) => (
+          <li key={entry.id} className={styles.entry}>
+            <span className={styles.food}>{entry.food}</span>
+            <span className={styles.pts}>{format(entry.points)}</span>
+            <button
+              type="button"
+              className={styles.remove}
+              aria-label={`Remove ${entry.food} activity from ${day}`}
+              onClick={() => onRemove(day, entry.id)}
+            >
+              ×
+            </button>
+          </li>
+        ))}
+      </ul>
+      <form className={styles.form} onSubmit={submitActivity}>
+        <input
+          type="text"
+          value={activity}
+          onChange={(e) => setActivity(e.target.value)}
+          placeholder="Activity (optional)"
+          aria-label={`${day} activity`}
+        />
+        <input
+          type="number"
+          min="0"
+          step="0.5"
+          value={activityPoints}
+          onChange={(e) => setActivityPoints(e.target.value)}
+          placeholder="Points earned"
+          aria-label={`${day} activity points`}
+        />
+        <button type="submit">Add activity</button>
+      </form>
+      <p className={styles.activityTotal}>
+        Activity earned <strong>{format(activityTotal)}</strong>
       </p>
+      <p className={styles.dayTotal}>
+        Net total <strong>{format(total)}</strong>
+      </p>
+      {foodEntries.length > 0 && total <= 22 && (
+        <p
+          className={styles.sticker}
+          aria-label={`${day}: Great day, 22 points or under`}
+        >
+          <span aria-hidden="true">🌟</span> Great day!
+        </p>
+      )}
     </section>
   );
 }
@@ -140,11 +219,14 @@ function FoodDiary() {
     }
   }, [diary]);
 
-  function addEntry(day: Day, food: string, value: number) {
+  function addEntry(day: Day, food: string, value: number, type?: "activity") {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     setDiary((current) => ({
       ...current,
-      [day]: [...current[day], { id, food, points: value }],
+      [day]: [
+        ...current[day],
+        { id, food, points: value, ...(type && { type }) },
+      ],
     }));
   }
 
@@ -178,6 +260,11 @@ function FoodDiary() {
         </button>
       </header>
 
+      <p className={styles.explanation}>
+        Activity points reduce your food points for that day, down to zero. Log
+        food and finish at 22 net points or under to earn a star!
+      </p>
+
       <div className={styles.week}>
         {days.map((day) => (
           <DayColumn
@@ -192,7 +279,7 @@ function FoodDiary() {
 
       <footer className={styles.summary}>
         <p>
-          Weekly total <strong>{format(weekTotal)}</strong>
+          Weekly net total <strong>{format(weekTotal)}</strong>
         </p>
         <p>
           Daily average <strong>{format(average)}</strong>
