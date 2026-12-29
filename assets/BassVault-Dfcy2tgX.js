@@ -1,1 +1,0 @@
-import{j as r}from"./index-BzhS1BT-.js";import{G as t}from"./GroovyArticle-DA7cH_XY.js";import"./GroovyStyles.module-Cg_zFjlB.js";function e(){return r.jsx(t,{children:"The bass vault"})}export{e as default};

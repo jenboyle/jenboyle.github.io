@@ -1,1 +1,0 @@
-import{j as u}from"./index-BzhS1BT-.js";const m="_jambuttons_10sxb_1",j={jambuttons:m};function b({children:t,handleClick:s,customStyles:o,id:n,disabled:a=!1}){return u.jsx("button",{className:"".concat(j.jambuttons," ").concat(o||""),onClick:s,disabled:a,id:n,children:t})}export{b as G};
