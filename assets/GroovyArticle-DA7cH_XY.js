@@ -1,0 +1,1 @@
+import{j as o}from"./index-BzhS1BT-.js";import{c as s}from"./GroovyStyles.module-Cg_zFjlB.js";const c="_article_1ou0k_1",e={article:c};function l({children:t,customStyles:r}){return o.jsx("article",{className:"".concat(e.article," ").concat(s.p," ").concat(r||""),children:t})}export{l as G};
