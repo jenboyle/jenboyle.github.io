@@ -53,7 +53,6 @@ export const weeklyTasks: (Task & { day: Day })[] = [
   { id: "uniform-wash", name: "Uniform wash", day: "Tuesday" },
   { id: "n-homework", name: "N homework", day: "Tuesday" },
   { id: "n-pizza-school", name: "N pizza school", day: "Tuesday" },
-  { id: "dog-wash", name: "Dog wash", day: "Tuesday" },
   { id: "recycle-in", name: "Recycle in", day: "Wednesday" },
   { id: "welly-book-bag", name: "Welly + book bag", day: "Wednesday" },
   { id: "n-homework-to-bag", name: "N homework + to bag", day: "Wednesday" },
@@ -74,6 +73,7 @@ export const weeklyTasks: (Task & { day: Day })[] = [
 
 // Pick a day for each of these jobs when planning the week.
 export const weeklyBucketTasks: Task[] = [
+  { id: "dog-wash", name: "Dog wash" },
   { id: "sink", name: "Sink" },
   { id: "hob", name: "Hob" },
   { id: "living-room", name: "Living room" },

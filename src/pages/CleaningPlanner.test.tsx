@@ -82,12 +82,12 @@ test("supports weekend-only daily tasks", () => {
 test("assigns bucket jobs, preserves progress when moved, and resets the bucket", () => {
   const { unmount } = render(<CleaningPlanner />);
   const bucket = () => within(screen.getByRole("region", { name: "Weekly jobs bucket" }));
-  expect(bucket().getAllByRole("combobox")).toHaveLength(17);
-  expect(bucket().getByText("17 to plan")).toBeInTheDocument();
+  expect(bucket().getAllByRole("combobox")).toHaveLength(18);
+  expect(bucket().getByText("18 to plan")).toBeInTheDocument();
 
   fireEvent.change(bucket().getByRole("combobox", { name: "Sink" }), { target: { value: "Monday" } });
   fireEvent.change(bucket().getByRole("combobox", { name: "Hob" }), { target: { value: "Monday" } });
-  expect(bucket().getByText("15 to plan")).toBeInTheDocument();
+  expect(bucket().getByText("16 to plan")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("checkbox", { name: "Sink, Monday" }));
   expect(screen.getByText(/tasks done/)).toHaveTextContent(`1 / ${baseScheduledCount + 2} tasks done`);
 
@@ -107,17 +107,38 @@ test("assigns bucket jobs, preserves progress when moved, and resets the bucket"
   expect(screen.getByRole("checkbox", { name: "Sink, Tuesday" })).not.toBeChecked();
 
   fireEvent.click(screen.getByRole("button", { name: "Reset week" }));
-  expect(bucket().getByText("17 to plan")).toBeInTheDocument();
+  expect(bucket().getByText("18 to plan")).toBeInTheDocument();
   expect(bucket().getByRole("combobox", { name: "Hob" })).toHaveValue("");
   expect(screen.queryByRole("checkbox", { name: "Hob, Monday" })).not.toBeInTheDocument();
   expect(JSON.parse(localStorage.getItem("cleaning-planner-weekly-assignments") ?? "null")).toEqual({});
+});
+
+test("plans dog wash on a flexible day and preserves progress when moved", () => {
+  render(<CleaningPlanner />);
+  const bucket = within(screen.getByRole("region", { name: "Weekly jobs bucket" }));
+
+  expect(bucket.getByRole("combobox", { name: "Dog wash" })).toHaveValue("");
+  expect(screen.queryByRole("checkbox", { name: "Dog wash, Tuesday" })).not.toBeInTheDocument();
+  fireEvent.change(bucket.getByRole("combobox", { name: "Dog wash" }), {
+    target: { value: "Friday" },
+  });
+  fireEvent.click(screen.getByRole("checkbox", { name: "Dog wash, Friday" }));
+  expect(screen.getByText(/tasks done/)).toHaveTextContent(
+    `1 / ${baseScheduledCount + 1} tasks done`,
+  );
+
+  fireEvent.change(bucket.getByRole("combobox", { name: "Dog wash" }), {
+    target: { value: "Wednesday" },
+  });
+  expect(screen.queryByRole("checkbox", { name: "Dog wash, Friday" })).not.toBeInTheDocument();
+  expect(screen.getByRole("checkbox", { name: "Dog wash, Wednesday" })).toBeChecked();
 });
 
 test("ignores invalid saved bucket assignments", () => {
   localStorage.setItem("cleaning-planner-weekly-assignments", JSON.stringify({ sink: "Funday", unknown: "Monday" }));
   render(<CleaningPlanner />);
   expect(screen.getByRole("combobox", { name: "Sink" })).toHaveValue("");
-  expect(screen.getByText("17 to plan")).toBeInTheDocument();
+  expect(screen.getByText("18 to plan")).toBeInTheDocument();
 });
 
 test("warns when a day has fewer than three weekly bucket jobs planned", () => {
@@ -128,7 +149,7 @@ test("warns when a day has fewer than three weekly bucket jobs planned", () => {
     fireEvent.change(bucket().getByRole("combobox", { name }), { target: { value } });
 
   expect(day("Monday").getByText("0 / 3 weekly bucket jobs planned")).toBeInTheDocument();
-  expect(bucket().getByText(/needs 21 jobs; there are currently 17/)).toBeInTheDocument();
+  expect(bucket().getByText(/needs 21 jobs; there are currently 18/)).toBeInTheDocument();
   assign("Sink", "Monday");
   assign("Hob", "Monday");
   expect(day("Monday").getByText("2 / 3 weekly bucket jobs planned")).toBeInTheDocument();
@@ -251,6 +272,60 @@ test("starts with an empty week if saved data is invalid", () => {
       .getAllByRole("checkbox")
       .every((checkbox) => !(checkbox as HTMLInputElement).checked),
   ).toBe(true);
+});
+
+test("keeps independent week notes through reset and supports editing and deleting each note", () => {
+  const { unmount } = render(<CleaningPlanner />);
+
+  fireEvent.change(screen.getByLabelText("Note"), {
+    target: { value: "Buy cleaning supplies" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Add note" }));
+  fireEvent.change(screen.getByLabelText("Note"), {
+    target: { value: "Ask about the carpet" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Add note" }));
+
+  fireEvent.click(
+    screen.getByRole("button", { name: "Edit note: Buy cleaning supplies" }),
+  );
+  fireEvent.change(screen.getByLabelText("Note"), {
+    target: { value: "Buy eco-friendly cleaning supplies" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Save note" }));
+  expect(
+    screen.getByText("Buy eco-friendly cleaning supplies"),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Ask about the carpet")).toBeInTheDocument();
+
+  fireEvent.click(
+    screen.getByRole("button", { name: "Delete note: Ask about the carpet" }),
+  );
+  expect(screen.queryByText("Ask about the carpet")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("checkbox", { name: "Table, Monday" }));
+  fireEvent.click(screen.getByRole("button", { name: "Reset week" }));
+  expect(
+    screen.getByText("Buy eco-friendly cleaning supplies"),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("checkbox", { name: "Table, Monday" }),
+  ).not.toBeChecked();
+  expect(
+    JSON.parse(localStorage.getItem("cleaning-planner-week-notes") ?? "[]"),
+  ).toEqual([
+    expect.objectContaining({ text: "Buy eco-friendly cleaning supplies" }),
+  ]);
+
+  unmount();
+  render(<CleaningPlanner />);
+  expect(
+    screen.getByText("Buy eco-friendly cleaning supplies"),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Clear all notes" }));
+  expect(screen.getByText("No notes yet.")).toBeInTheDocument();
+  expect(
+    JSON.parse(localStorage.getItem("cleaning-planner-week-notes") ?? "null"),
+  ).toEqual([]);
 });
 
 test("moves completed tasks to the bottom of their day and restores their order", () => {

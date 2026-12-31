@@ -192,6 +192,118 @@
   background: #65756f;
 }
 
+.notesSection {
+  background: #f3f5fc;
+  border: 1px solid #d5dced;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  padding: 1.2rem;
+}
+
+.notesHeading {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.notesHeading h2 {
+  color: #203d3b;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.notesHeading p {
+  color: #526e69;
+  font-size: 0.85rem;
+  margin: 0.4rem 0 1rem;
+}
+
+.clearNotes {
+  background: #536b9a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.55rem 0.8rem;
+  white-space: nowrap;
+}
+
+.clearNotes:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.noteForm {
+  align-items: end;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.noteForm label {
+  color: #26443e;
+  display: grid;
+  font-size: 0.8rem;
+  font-weight: 700;
+  gap: 0.4rem;
+}
+
+.noteForm input {
+  background: #fff;
+  border: 1px solid #b9c9c4;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #26443e;
+  font: inherit;
+  font-weight: 400;
+  min-height: 2.5rem;
+  min-width: 0;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+.notesList {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.noteItem {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d5dced;
+  border-radius: 8px;
+  color: #26443e;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  padding: 0.65rem 0.8rem;
+}
+
+.noteActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.65rem;
+}
+
+.noteActions button {
+  background: transparent;
+  border: 0;
+  color: #536b9a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0;
+  text-decoration: underline;
+}
+
+.emptyNotes {
+  color: #526e69;
+  font-size: 0.85rem;
+  margin: 1rem 0 0;
+}
+
 .scrollHint {
   color: #526e69;
   display: none;
@@ -513,5 +625,13 @@
   }
   .nameField {
     grid-column: auto;
+  }
+  .notesHeading,
+  .noteItem {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .noteForm {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

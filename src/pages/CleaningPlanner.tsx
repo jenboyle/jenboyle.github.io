@@ -14,14 +14,42 @@ const ASSIGNMENTS_KEY = "cleaning-planner-weekly-assignments";
 const MONTHLY_COMPLETED_KEY = "cleaning-planner-monthly-completed";
 const MONTHLY_ASSIGNMENTS_KEY = "cleaning-planner-monthly-assignments";
 const CUSTOM_TASKS_KEY = "cleaning-planner-custom-tasks";
+const WEEK_NOTES_KEY = "cleaning-planner-week-notes";
 const DAILY_WEEKLY_BUCKET_GOAL = 3;
 type Assignments = Partial<Record<string, Day>>;
+type WeekNote = { id: string; text: string };
 type CustomTask = {
   id: string;
   name: string;
   day: Day;
   important: boolean;
 };
+
+function readWeekNotes(): WeekNote[] {
+  try {
+    const stored: unknown = JSON.parse(
+      localStorage.getItem(WEEK_NOTES_KEY) ?? "[]",
+    );
+    if (!Array.isArray(stored)) return [];
+    const ids = new Set<string>();
+    return stored.flatMap((note): WeekNote[] => {
+      if (
+        !note ||
+        typeof note !== "object" ||
+        typeof note.id !== "string" ||
+        !/^note-[a-z0-9]+$/.test(note.id) ||
+        ids.has(note.id) ||
+        typeof note.text !== "string" ||
+        !note.text.trim()
+      )
+        return [];
+      ids.add(note.id);
+      return [{ id: note.id, text: note.text }];
+    });
+  } catch {
+    return [];
+  }
+}
 
 function readCustomTasks(): CustomTask[] {
   try {
@@ -133,6 +161,9 @@ function CleaningPlanner() {
     () => readAssignments(MONTHLY_ASSIGNMENTS_KEY, monthlyBucketTasks),
   );
   const [customTasks, setCustomTasks] = useState<CustomTask[]>(readCustomTasks);
+  const [weekNotes, setWeekNotes] = useState<WeekNote[]>(readWeekNotes);
+  const [noteText, setNoteText] = useState("");
+  const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [customName, setCustomName] = useState("");
   const [customDay, setCustomDay] = useState<Day>("Monday");
   const [important, setImportant] = useState(false);
@@ -209,6 +240,14 @@ function CleaningPlanner() {
 
   useEffect(() => {
     try {
+      localStorage.setItem(WEEK_NOTES_KEY, JSON.stringify(weekNotes));
+    } catch {
+      // The planner remains usable for this visit if storage is unavailable.
+    }
+  }, [weekNotes]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem(
         MONTHLY_COMPLETED_KEY,
         JSON.stringify(monthlyCompleted),
@@ -235,6 +274,39 @@ function CleaningPlanner() {
         ? current.filter((item) => item !== id)
         : [...current, id],
     );
+  }
+
+  function clearNoteForm() {
+    setNoteText("");
+    setEditingNoteId(null);
+  }
+
+  function saveWeekNote(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = noteText.trim();
+    if (!text) return;
+    if (editingNoteId) {
+      setWeekNotes((current) =>
+        current.map((note) =>
+          note.id === editingNoteId ? { ...note, text } : note,
+        ),
+      );
+    } else {
+      const id = `note-${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
+      setWeekNotes((current) => [...current, { id, text }]);
+    }
+    clearNoteForm();
+  }
+
+  function editWeekNote(note: WeekNote) {
+    setEditingNoteId(note.id);
+    setNoteText(note.text);
+    document.getElementById("week-note-text")?.focus();
+  }
+
+  function deleteWeekNote(note: WeekNote) {
+    setWeekNotes((current) => current.filter((item) => item.id !== note.id));
+    if (editingNoteId === note.id) clearNoteForm();
   }
 
   function clearCustomForm() {
@@ -446,6 +518,80 @@ function CleaningPlanner() {
             )}
           </div>
         </form>
+      </section>
+
+      <section className={styles.notesSection} aria-labelledby="week-notes-heading">
+        <div className={styles.notesHeading}>
+          <div>
+            <h2 id="week-notes-heading">Notes for the week</h2>
+            <p>Keep reminders here between weeks. Reset week won’t clear these notes.</p>
+          </div>
+          <button
+            type="button"
+            className={styles.clearNotes}
+            onClick={() => {
+              setWeekNotes([]);
+              clearNoteForm();
+            }}
+            disabled={weekNotes.length === 0}
+          >
+            Clear all notes
+          </button>
+        </div>
+        <form className={styles.noteForm} onSubmit={saveWeekNote}>
+          <label htmlFor="week-note-text">
+            Note
+            <input
+              id="week-note-text"
+              value={noteText}
+              onChange={(event) => setNoteText(event.target.value)}
+              placeholder="e.g. Pick up cleaning supplies"
+              required
+              maxLength={300}
+            />
+          </label>
+          <div className={styles.formActions}>
+            <button type="submit">
+              {editingNoteId ? "Save note" : "Add note"}
+            </button>
+            {editingNoteId && (
+              <button
+                type="button"
+                className={styles.cancelEdit}
+                onClick={clearNoteForm}
+              >
+                Cancel
+              </button>
+            )}
+          </div>
+        </form>
+        {weekNotes.length > 0 ? (
+          <ul className={styles.notesList}>
+            {weekNotes.map((note) => (
+              <li className={styles.noteItem} key={note.id}>
+                <span>{note.text}</span>
+                <div className={styles.noteActions}>
+                  <button
+                    type="button"
+                    onClick={() => editWeekNote(note)}
+                    aria-label={`Edit note: ${note.text}`}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteWeekNote(note)}
+                    aria-label={`Delete note: ${note.text}`}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.emptyNotes}>No notes yet.</p>
+        )}
       </section>
 
       <p className={styles.scrollHint}>Scroll across to see the whole week →</p>
