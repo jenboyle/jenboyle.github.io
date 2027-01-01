@@ -1,21 +1,25 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
+  biweeklyTasks,
   dailyTasksForDay,
   days,
   monthlyBucketTasks,
   weeklyBucketTasks,
   weeklyTasks,
+  type BiweeklyWeek,
   type Day,
 } from "../components/cleanandtidy/plannerTasks";
 import styles from "./CleaningPlanner.module.css";
 
 const STORAGE_KEY = "cleaning-planner-completed";
 const ASSIGNMENTS_KEY = "cleaning-planner-weekly-assignments";
+const BIWEEKLY_ASSIGNMENTS_KEY = "cleaning-planner-biweekly-assignments";
+const BIWEEKLY_WEEK_KEY = "cleaning-planner-biweekly-week";
 const MONTHLY_COMPLETED_KEY = "cleaning-planner-monthly-completed";
 const MONTHLY_ASSIGNMENTS_KEY = "cleaning-planner-monthly-assignments";
 const CUSTOM_TASKS_KEY = "cleaning-planner-custom-tasks";
 const WEEK_NOTES_KEY = "cleaning-planner-week-notes";
-const DAILY_WEEKLY_BUCKET_GOAL = 3;
+const WEEKDAY_FLEXIBLE_TASK_GOAL = 2;
 type Assignments = Partial<Record<string, Day>>;
 type WeekNote = { id: string; text: string };
 type CustomTask = {
@@ -144,15 +148,28 @@ function readCompletedTasks(key = STORAGE_KEY): string[] {
   }
 }
 
+function readBiweeklyWeek(): BiweeklyWeek {
+  try {
+    return localStorage.getItem(BIWEEKLY_WEEK_KEY) === "B" ? "B" : "A";
+  } catch {
+    return "A";
+  }
+}
+
 function currentDay(): Day {
   return days[(new Date().getDay() + 6) % days.length];
 }
 
 function CleaningPlanner() {
   const [today, setToday] = useState<Day>(currentDay);
+  const [biweeklyWeek, setBiweeklyWeek] =
+    useState<BiweeklyWeek>(readBiweeklyWeek);
   const [completed, setCompleted] = useState<string[]>(readCompletedTasks);
   const [assignments, setAssignments] = useState<Assignments>(() =>
     readAssignments(ASSIGNMENTS_KEY, weeklyBucketTasks),
+  );
+  const [biweeklyAssignments, setBiweeklyAssignments] = useState<Assignments>(
+    () => readAssignments(BIWEEKLY_ASSIGNMENTS_KEY, biweeklyTasks),
   );
   const [monthlyCompleted, setMonthlyCompleted] = useState<string[]>(() =>
     readCompletedTasks(MONTHLY_COMPLETED_KEY),
@@ -168,6 +185,9 @@ function CleaningPlanner() {
   const [customDay, setCustomDay] = useState<Day>("Monday");
   const [important, setImportant] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const activeBiweeklyTasks = biweeklyTasks.filter(
+    (task) => task.week === biweeklyWeek,
+  );
   const scheduledIds = new Set(
     days.flatMap((day) => [
       ...dailyTasksForDay(day).map((task) => `${day}-${task.id}`),
@@ -177,6 +197,9 @@ function CleaningPlanner() {
       ...weeklyBucketTasks
         .filter((task) => assignments[task.id] === day)
         .map((task) => `${day}-bucket-${task.id}`),
+      ...activeBiweeklyTasks
+        .filter((task) => biweeklyAssignments[task.id] === day)
+        .map((task) => `${day}-biweekly-${task.id}`),
       ...customTasks
         .filter((task) => task.day === day)
         .map((task) => `${day}-${task.id}`),
@@ -229,6 +252,25 @@ function CleaningPlanner() {
       // The planner remains usable for this visit if storage is unavailable.
     }
   }, [assignments]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        BIWEEKLY_ASSIGNMENTS_KEY,
+        JSON.stringify(biweeklyAssignments),
+      );
+    } catch {
+      // The planner remains usable for this visit if storage is unavailable.
+    }
+  }, [biweeklyAssignments]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(BIWEEKLY_WEEK_KEY, biweeklyWeek);
+    } catch {
+      // The planner remains usable for this visit if storage is unavailable.
+    }
+  }, [biweeklyWeek]);
 
   useEffect(() => {
     try {
@@ -375,6 +417,33 @@ function CleaningPlanner() {
     }
   }
 
+  function assignBiweeklyTask(taskId: string, day: Day | "") {
+    const oldDay = biweeklyAssignments[taskId];
+    setBiweeklyAssignments((current) => {
+      const next = { ...current };
+      if (day) next[taskId] = day;
+      else delete next[taskId];
+      return next;
+    });
+    if (oldDay) {
+      const oldId = `${oldDay}-biweekly-${taskId}`;
+      setCompleted((current) => {
+        if (!current.includes(oldId)) return current;
+        const remaining = current.filter((item) => item !== oldId);
+        return day ? [...remaining, `${day}-biweekly-${taskId}`] : remaining;
+      });
+    }
+  }
+
+  function resetWeek() {
+    setBiweeklyWeek((current) => (current === "A" ? "B" : "A"));
+    setCompleted([]);
+    setAssignments({});
+    setBiweeklyAssignments({});
+    setCustomTasks([]);
+    clearCustomForm();
+  }
+
   function toggleMonthlyTask(id: string) {
     setMonthlyCompleted((current) =>
       current.includes(id)
@@ -412,16 +481,7 @@ function CleaningPlanner() {
           <p className={styles.progress} aria-live="polite">
             <strong>{completedCount}</strong> / {totalTasks} tasks done
           </p>
-          <button
-            type="button"
-            className={styles.reset}
-            onClick={() => {
-              setCompleted([]);
-              setAssignments({});
-              setCustomTasks([]);
-              clearCustomForm();
-            }}
-          >
+          <button type="button" className={styles.reset} onClick={resetWeek}>
             Reset week
           </button>
         </div>
@@ -431,7 +491,9 @@ function CleaningPlanner() {
         <div>
           <h2>This week</h2>
           <p>
-            Tick off each job as you go. Your progress is saved on this device.
+            Week {biweeklyWeek}. Aim for 2 flexible weekly/biweekly jobs each
+            weekday; it’s a target, not a limit. Progress is saved on this
+            device.
           </p>
         </div>
         <div className={styles.legend} aria-label="Task types">
@@ -440,6 +502,13 @@ function CleaningPlanner() {
           </span>
           <span>
             <i className={styles.weeklyDot} aria-hidden="true" /> Weekly
+          </span>
+          <span>
+            <i className={styles.biweeklyDot} aria-hidden="true" /> Biweekly
+          </span>
+          <span>
+            <i className={styles.setDayWeeklyDot} aria-hidden="true" /> Set-day
+            weekly
           </span>
           <span>
             <i className={styles.monthlyDot} aria-hidden="true" /> Monthly
@@ -520,11 +589,17 @@ function CleaningPlanner() {
         </form>
       </section>
 
-      <section className={styles.notesSection} aria-labelledby="week-notes-heading">
+      <section
+        className={styles.notesSection}
+        aria-labelledby="week-notes-heading"
+      >
         <div className={styles.notesHeading}>
           <div>
             <h2 id="week-notes-heading">Notes for the week</h2>
-            <p>Keep reminders here between weeks. Reset week won’t clear these notes.</p>
+            <p>
+              Keep reminders here between weeks. Reset week won’t clear these
+              notes.
+            </p>
           </div>
           <button
             type="button"
@@ -601,6 +676,12 @@ function CleaningPlanner() {
             const assignedWeeklyBucketTasks = weeklyBucketTasks.filter(
               (task) => assignments[task.id] === day,
             );
+            const assignedBiweeklyTasks = activeBiweeklyTasks.filter(
+              (task) => biweeklyAssignments[task.id] === day,
+            );
+            const isWeekday = day !== "Saturday" && day !== "Sunday";
+            const flexibleTaskCount =
+              assignedWeeklyBucketTasks.length + assignedBiweeklyTasks.length;
             const tasks = [
               ...dailyTasksForDay(day).map((task) => ({
                 ...task,
@@ -608,11 +689,20 @@ function CleaningPlanner() {
               })),
               ...weeklyTasks
                 .filter((task) => task.day === day)
-                .map((task) => ({ ...task, type: "weekly" as const })),
+                .map((task) => ({
+                  ...task,
+                  type: "weekly" as const,
+                  scheduleKind: "fixed" as const,
+                })),
               ...assignedWeeklyBucketTasks.map((task) => ({
                 ...task,
                 id: `bucket-${task.id}`,
                 type: "weekly" as const,
+              })),
+              ...assignedBiweeklyTasks.map((task) => ({
+                ...task,
+                id: `biweekly-${task.id}`,
+                type: "biweekly" as const,
               })),
               ...monthlyBucketTasks
                 .filter((task) => monthlyAssignments[task.id] === day)
@@ -656,17 +746,20 @@ function CleaningPlanner() {
               >
                 <h3>{day}</h3>
                 {day === today && <p className={styles.todayBadge}>Today</p>}
-                {assignedWeeklyBucketTasks.length <
-                  DAILY_WEEKLY_BUCKET_GOAL && (
-                  <p className={styles.goalWarning}>
-                    {assignedWeeklyBucketTasks.length} /{" "}
-                    {DAILY_WEEKLY_BUCKET_GOAL} weekly bucket jobs planned
+                {isWeekday && (
+                  <p
+                    className={`${styles.planningGoal} ${flexibleTaskCount >= WEEKDAY_FLEXIBLE_TASK_GOAL ? styles.goalReached : ""}`}
+                  >
+                    {flexibleTaskCount} / {WEEKDAY_FLEXIBLE_TASK_GOAL} flexible
+                    jobs planned
                   </p>
                 )}
                 <div className={styles.tasks}>
                   {tasks.map((task) => {
                     const id = `${day}-${task.id}`;
                     const isMonthlyTask = task.type === "monthly";
+                    const isSetDayWeekly =
+                      task.type === "weekly" && "scheduleKind" in task;
                     const isCompleted = isTaskCompleted(
                       id,
                       completed,
@@ -675,7 +768,7 @@ function CleaningPlanner() {
                     return (
                       <div
                         key={id}
-                        className={`${styles.task} ${styles[task.type]} ${task.type === "custom" && task.important ? styles.important : ""} ${isCompleted ? styles.completed : ""}`}
+                        className={`${styles.task} ${styles[task.type]} ${isSetDayWeekly ? styles.setDayWeekly : ""} ${task.type === "custom" && task.important ? styles.important : ""} ${isCompleted ? styles.completed : ""}`}
                       >
                         <label className={styles.taskLabel}>
                           <input
@@ -692,7 +785,11 @@ function CleaningPlanner() {
                             <span className={styles.taskType}>
                               {task.type === "custom" && task.important
                                 ? "Important · Custom"
-                                : task.type}
+                                : isSetDayWeekly
+                                  ? "Weekly · set day"
+                                  : task.type === "biweekly"
+                                    ? `Biweekly · Week ${biweeklyWeek}`
+                                    : task.type}
                             </span>
                             <span className={styles.taskName}>{task.name}</span>
                           </span>
@@ -766,13 +863,53 @@ function CleaningPlanner() {
         <p className={styles.bucketNote}>
           Resetting the week returns these jobs to the bucket.
         </p>
-        {weeklyBucketTasks.length < days.length * DAILY_WEEKLY_BUCKET_GOAL && (
-          <p className={styles.bucketNote}>
-            A goal of {DAILY_WEEKLY_BUCKET_GOAL} per day needs{" "}
-            {days.length * DAILY_WEEKLY_BUCKET_GOAL} jobs; there are currently{" "}
-            {weeklyBucketTasks.length} in the weekly bucket.
-          </p>
-        )}
+      </section>
+
+      <section
+        className={styles.bucket}
+        aria-labelledby="biweekly-bucket-heading"
+        aria-label="Biweekly jobs bucket"
+      >
+        <div className={styles.bucketHeading}>
+          <div>
+            <h2 id="biweekly-bucket-heading">
+              Biweekly jobs · Week {biweeklyWeek}
+            </h2>
+            <p>Choose a day for each job in this rotation.</p>
+          </div>
+          <span className={styles.bucketCount}>
+            {
+              activeBiweeklyTasks.filter(
+                (task) => !biweeklyAssignments[task.id],
+              ).length
+            }{" "}
+            to plan
+          </span>
+        </div>
+        <div className={styles.bucketGrid}>
+          {activeBiweeklyTasks.map((task) => (
+            <div className={styles.bucketTask} key={task.id}>
+              <label htmlFor={`biweekly-assign-${task.id}`}>{task.name}</label>
+              <select
+                id={`biweekly-assign-${task.id}`}
+                value={biweeklyAssignments[task.id] ?? ""}
+                onChange={(event) =>
+                  assignBiweeklyTask(task.id, event.target.value as Day | "")
+                }
+              >
+                <option value="">In the bucket</option>
+                {days.map((day) => (
+                  <option key={day} value={day}>
+                    {day}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ))}
+        </div>
+        <p className={styles.bucketNote}>
+          Reset week switches to Week {biweeklyWeek === "A" ? "B" : "A"}.
+        </p>
       </section>
 
       <section

@@ -76,7 +76,6 @@ export const weeklyBucketTasks: Task[] = [
   { id: "dog-wash", name: "Dog wash" },
   { id: "sink", name: "Sink" },
   { id: "hob", name: "Hob" },
-  { id: "living-room", name: "Living room" },
   {
     id: "change-cloths-towels",
     name: "Change table, dish cloth, tea towel, towels",
@@ -84,16 +83,22 @@ export const weeklyBucketTasks: Task[] = [
   { id: "bathrooms-mop", name: "2 bathrooms + mop" },
   { id: "hoover-stairs", name: "Hoover stairs" },
   { id: "robot-kitchen-mop", name: "Robot kitchen + mop" },
-  { id: "robot-middle-hall-mop", name: "Robot middle hall + mop" },
-  { id: "robot-upstairs-mop", name: "Robot upstairs + mop" },
   { id: "hoover-skirting", name: "Hoover skirting" },
-  { id: "windowsills", name: "Windowsills" },
-  { id: "windows-inside", name: "Windows inside" },
-  { id: "windows-outside", name: "Windows outside" },
-  { id: "wash-outside-tiles", name: "Wash outside tiles" },
-  { id: "utility-declutter-kitchen", name: "Utility + declutter kitchen" },
-  { id: "cupboard-fronts", name: "Cupboard fronts" },
-  { id: "bottom-floor-mop", name: "Bottom floor + mop" },
+];
+
+export type BiweeklyWeek = "A" | "B";
+
+export const biweeklyTasks: (Task & { week: BiweeklyWeek })[] = [
+  { id: "living-room", name: "Living room", week: "A" },
+  { id: "robot-middle-hall-mop", name: "Robot middle hall + mop", week: "A" },
+  { id: "windowsills", name: "Windowsills", week: "A" },
+  { id: "windows-inside", name: "Windows inside", week: "A" },
+  { id: "cupboard-fronts", name: "Cupboard fronts", week: "A" },
+  { id: "robot-upstairs-mop", name: "Robot upstairs + mop", week: "B" },
+  { id: "windows-outside", name: "Windows outside", week: "B" },
+  { id: "wash-outside-tiles", name: "Wash outside tiles", week: "B" },
+  { id: "utility-declutter-kitchen", name: "Utility + declutter kitchen", week: "B" },
+  { id: "bottom-floor-mop", name: "Bottom floor + mop", week: "B" },
 ];
 
 export const monthlyBucketTasks: Task[] = [

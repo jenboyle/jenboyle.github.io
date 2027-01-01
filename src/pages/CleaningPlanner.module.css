@@ -109,6 +109,12 @@
 .weeklyDot {
   background: #b477a3;
 }
+.biweeklyDot {
+  background: #d1844f;
+}
+.setDayWeeklyDot {
+  background: #c49335;
+}
 .monthlyDot {
   background: #6a83b5;
 }
@@ -356,16 +362,22 @@
   padding: 0.45rem 0.15rem 0.9rem;
 }
 
-.goalWarning {
+.planningGoal {
   background: #fff1d9;
   border: 1px solid #eacb91;
   border-radius: 8px;
   color: #704b16;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.35;
   margin: 0 0 0.6rem;
-  padding: 0.5rem;
+  padding: 0.45rem;
+}
+
+.goalReached {
+  background: #e0f0e9;
+  border-color: #b6d8c8;
+  color: #245c53;
 }
 
 .tasks {
@@ -391,6 +403,24 @@
 .weekly {
   background: #f1e2ed;
   border-color: #e4c9dc;
+}
+
+.biweekly {
+  background: #f9e8d9;
+  border-color: #edc9a8;
+}
+
+.biweekly .taskType {
+  color: #935b31;
+}
+
+.setDayWeekly {
+  background: #fff0c7;
+  border-color: #e8cc82;
+}
+
+.setDayWeekly .taskType {
+  color: #806018;
 }
 
 .monthly {
