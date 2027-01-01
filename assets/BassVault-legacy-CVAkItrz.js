@@ -1,0 +1,1 @@
+System.register(["./index-legacy-D2zawROZ.js","./GroovyArticle-legacy-ZTU-QQ1n.js","./GroovyStyles.module-legacy-Bcif-ORY.js"],function(e,t){"use strict";var r,s;return{setters:[e=>{r=e.j},e=>{s=e.G},null],execute:function(){e("default",function(){return r.jsx(s,{children:"The bass vault"})})}}});
